@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explorador Interactivo de Animaciones CSS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chosen Palette: Serene Coast (Warm Neutrals and Teal/Aqua accents) -->
+    <!-- Application Structure Plan: The structure is divided into three thematic, interactive sections: 1) Visión General (Definition & Components), 2) El Guion: @keyframes (Code & Concept Viewer), and 3) La Ejecución: Propiedades (Interactive Configurator). This design follows the logical flow of teaching CSS Animations (define first, then apply/configure) rather than a linear report structure, maximizing user understanding and active experimentation. -->
+    <!-- Visualization & Content Choices: The core visualization is a dynamic DIV element whose CSS 'animation' property is controlled by interactive UI inputs (sliders, dropdowns). This directly links the code concepts (duration, timing, iteration) to the visual outcome, which is the most effective way to convey this specific procedural report content. Textual content is integrated with interactive elements (tabs, collapsible section) to keep the layout clean. NO Chart.js, Plotly, SVG, or Mermaid are used as the content is procedural/definitional (how to write code) rather than data-analytic. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        .demo-element {
+            width: 100px;
+            height: 100px;
+            border-radius: 12px;
+            background-color: #0d9488; /* teal-600 */
+            transition: all 0.3s ease;
+        }
+        @keyframes custom-move {
+            0% { transform: translateX(0) scale(1) rotate(0deg); opacity: 1; }
+            50% { transform: translateX(100px) scale(1.1) rotate(45deg); opacity: 0.8; background-color: #f59e0b; } /* amber-500 */
+            100% { transform: translateX(0) scale(1) rotate(0deg); opacity: 1; }
+        }
+        @keyframes bounce-scale {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        .code-block {
+            font-family: monospace;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans text-slate-700 min-h-screen">
+
+    <header class="bg-white shadow-md sticky top-0 z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-teal-600">Explorador CSS Animate</h1>
+            <nav class="hidden md:flex space-x-4">
+                <a href="#vision-general" class="text-slate-600 hover:text-teal-600 transition">Visión General</a>
+                <a href="#keyframes-explorer" class="text-slate-600 hover:text-teal-600 transition">@keyframes</a>
+                <a href="#propiedades-configurator" class="text-slate-600 hover:text-teal-600 transition">Propiedades</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+        <!-- Sección 1: Visión General (Dashboard) -->
+        <section id="vision-general" class="mb-16">
+            <h2 class="text-4xl font-extrabold text-slate-800 mb-6 border-b pb-2">1. Visión General y Fundamentos</h2>
+            <p class="text-lg mb-8 text-slate-600">
+                Esta sección introduce la base de las Animaciones CSS, que transforman elementos de manera controlada y gradual a lo largo del tiempo. A diferencia de las Transiciones, las animaciones son **secuencias complejas** que se ejecutan automáticamente, siguiendo una estructura de dos pilares que debe entenderse antes de empezar a escribir código.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Pilar 1: Definición -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-teal-500">
+                    <div class="flex items-center mb-4">
+                        <span class="text-4xl mr-3 text-teal-600">✍️</span>
+                        <h3 class="text-2xl font-semibold text-slate-800">Pilar 1: La Definición (@keyframes)</h3>
+                    </div>
+                    <p class="text-slate-600">
+                        Es el **guion** de la animación. Aquí se establece el nombre del movimiento y cómo se verá el elemento en puntos específicos del tiempo (0%, 50%, 100%).
+                    </p>
+                </div>
+
+                <!-- Pilar 2: Aplicación -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-amber-500">
+                    <div class="flex items-center mb-4">
+                        <span class="text-4xl mr-3 text-amber-500">⚙️</span>
+                        <h3 class="text-2xl font-semibold text-slate-800">Pilar 2: La Aplicación (animation-*)</h3>
+                    </div>
+                    <p class="text-slate-600">
+                        Son las **propiedades** que se aplican al elemento HTML para decirle: "Usa este guion, que dure X segundos, y repítelo Y veces". Es la conexión entre el guion y el elemento.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 2: El Guion: @keyframes Explorer -->
+        <section id="keyframes-explorer" class="mb-16">
+            <h2 class="text-4xl font-extrabold text-slate-800 mb-6 border-b pb-2">2. Definición del Guion: @keyframes</h2>
+            <p class="text-lg mb-8 text-slate-600">
+                Esta sección muestra las dos sintaxis principales para crear el *guion* del movimiento. La regla `@keyframes` nombra la animación y define los estados clave (`fotogramas`). Explora los ejemplos de sintaxis a continuación para entender la estructura.
+            </p>
+
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <div class="flex space-x-4 mb-6 border-b">
+                    <button id="tab-basic" class="tab-button py-2 px-4 text-slate-600 border-b-2 border-transparent transition font-semibold" data-target="basic-syntax">Sintaxis Básica (from/to)</button>
+                    <button id="tab-advanced" class="tab-button py-2 px-4 text-slate-600 border-b-2 border-transparent transition font-semibold" data-target="advanced-syntax">Sintaxis Avanzada (%)</button>
+                </div>
+
+                <div id="basic-syntax" class="tab-content active code-block bg-slate-100 p-4 rounded-lg text-slate-800 text-sm overflow-x-auto">
+                    <!-- Contenido Sintaxis Básica -->
+                    <span class="text-teal-600 font-bold">@keyframes NombreDeMiAnimacion {</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;/* Estado inicial: Equivalente a 0% */<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-amber-600">from {</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;opacity: 1;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;transform: scale(1); /* Sin cambios */<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-amber-600">}</span><br><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;/* Estado final: Equivalente a 100% */<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-amber-600">to {</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;opacity: 0.5;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;transform: scale(1.2); /* Crece 20% */<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-amber-600">}</span><br>
+                    <span class="text-teal-600 font-bold">}</span>
+                </div>
+
+                <div id="advanced-syntax" class="tab-content hidden code-block bg-slate-100 p-4 rounded-lg text-slate-800 text-sm overflow-x-auto">
+                    <!-- Contenido Sintaxis Avanzada -->
+                    <span class="text-teal-600 font-bold">@keyframes Bounce {</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-amber-600">0% {</span> transform: translateY(0); <span class="text-slate-500">/* Arriba (inicio) */</span> <span class="text-amber-600">}</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-amber-600">50% {</span> transform: translateY(-50px); <span class="text-slate-500">/* Máximo punto de rebote */</span> <span class="text-amber-600">}</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-amber-600">100% {</span> transform: translateY(0); <span class="text-slate-500">/* Vuelve al inicio */</span> <span class="text-amber-600">}</span><br>
+                    <span class="text-teal-600 font-bold">}</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 3: La Ejecución: Propiedades animation-* (Interactive Configurator) -->
+        <section id="propiedades-configurator" class="mb-16">
+            <h2 class="text-4xl font-extrabold text-slate-800 mb-6 border-b pb-2">3. La Ejecución: Propiedades `animation-*`</h2>
+            <p class="text-lg mb-8 text-slate-600">
+                Usa el siguiente configurador interactivo para conectar el guion de `@keyframes` al elemento y controlar su comportamiento. Observa cómo cada propiedad afecta el movimiento en tiempo real. **La animación de ejemplo es `custom-move`**.
+            </p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Columna 1: Panel de Controles -->
+                <div class="lg:col-span-1 bg-white p-6 rounded-xl shadow-lg flex flex-col space-y-4">
+                    <h3 class="text-2xl font-bold text-teal-600 mb-4">Configuración de Animación</h3>
+                    
+                    <!-- Control 1: Duration -->
+                    <div class="flex flex-col">
+                        <label for="duration" class="font-semibold text-slate-700">Duración (<span class="code-block">animation-duration</span>):</label>
+                        <input type="range" id="duration" min="0.5" max="5" value="2" step="0.1" class="w-full h-2 bg-teal-100 rounded-lg appearance-none cursor-pointer">
+                        <span id="duration-value" class="text-sm text-slate-500 mt-1">2.0s</span>
+                    </div>
+
+                    <!-- Control 2: Iteration Count -->
+                    <div class="flex flex-col">
+                        <label for="iteration" class="font-semibold text-slate-700">Repeticiones (<span class="code-block">animation-iteration-count</span>):</label>
+                        <select id="iteration" class="p-2 border border-slate-300 rounded-lg">
+                            <option value="1">1 vez</option>
+                            <option value="2">2 veces</option>
+                            <option value="3">3 veces</option>
+                            <option value="infinite" selected>Infinite (Sin Parar)</option>
+                        </select>
+                    </div>
+
+                    <!-- Control 3: Timing Function -->
+                    <div class="flex flex-col">
+                        <label for="timing" class="font-semibold text-slate-700">Velocidad (<span class="code-block">animation-timing-function</span>):</label>
+                        <select id="timing" class="p-2 border border-slate-300 rounded-lg">
+                            <option value="ease" selected>ease (Lento al inicio/final)</option>
+                            <option value="linear">linear (Constante)</option>
+                            <option value="ease-in">ease-in (Lento al inicio)</option>
+                            <option value="ease-out">ease-out (Lento al final)</option>
+                            <option value="ease-in-out">ease-in-out</option>
+                        </select>
+                    </div>
+
+                    <!-- Control 4: Direction -->
+                    <div class="flex flex-col">
+                        <label for="direction" class="font-semibold text-slate-700">Dirección (<span class="code-block">animation-direction</span>):</label>
+                        <select id="direction" class="p-2 border border-slate-300 rounded-lg">
+                            <option value="normal" selected>normal (Adelante)</option>
+                            <option value="reverse">reverse (Atrás)</option>
+                            <option value="alternate">alternate (Alternado)</option>
+                            <option value="alternate-reverse">alternate-reverse</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <!-- Columna 2 y 3: Demo y Código -->
+                <div class="lg:col-span-2 space-y-6">
+                    <!-- Area de Demostración -->
+                    <div class="bg-teal-50 p-6 rounded-xl shadow-lg border-2 border-teal-300">
+                        <h3 class="text-xl font-bold text-slate-800 mb-4">Demostración en Vivo:</h3>
+                        <div class="h-40 flex items-center p-4">
+                            <div id="demo-box" class="demo-element"></div>
+                        </div>
+                    </div>
+
+                    <!-- Código Resultante -->
+                    <div class="bg-slate-800 p-4 rounded-xl shadow-lg">
+                        <h3 class="text-lg font-bold text-white mb-2">Código Aplicado (Shorthand):</h3>
+                        <div class="code-block text-yellow-300 overflow-x-auto">
+                            <span class="text-red-400">.demo-box</span> {<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-blue-400">animation:</span> <span id="shorthand-code">custom-move 2.0s ease infinite normal;</span><br>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Propiedades Esenciales (Collapsible) -->
+                    <div class="mt-8">
+                        <button id="toggle-table" class="w-full text-left bg-slate-200 hover:bg-slate-300 p-3 rounded-lg font-semibold text-slate-700 flex justify-between items-center transition">
+                            <span>🔑 Propiedades Esenciales (Tabla de Referencia)</span>
+                            <span id="toggle-icon">▼</span>
+                        </button>
+                        <div id="properties-table" class="hidden bg-white mt-2 p-4 rounded-lg shadow-inner overflow-x-auto">
+                            <table class="min-w-full divide-y divide-slate-200">
+                                <thead class="bg-slate-50">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Propiedad</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Descripción</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Ejemplo</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-slate-200 text-sm">
+                                    <tr><td class="px-6 py-4 whitespace-nowrap font-medium text-teal-600">animation-name</td><td class="px-6 py-4">Obligatoria. El nombre exacto de la animación (@keyframes).</td><td class="px-6 py-4">Bounce</td></tr>
+                                    <tr><td class="px-6 py-4 whitespace-nowrap font-medium text-teal-600">animation-duration</td><td class="px-6 py-4">Obligatoria. Cuánto tiempo dura un ciclo (ej. 2s).</td><td class="px-6 py-4">2s</td></tr>
+                                    <tr><td class="px-6 py-4 whitespace-nowrap font-medium text-teal-600">animation-iteration-count</td><td class="px-6 py-4">Cuántas veces se repite (número o infinite).</td><td class="px-6 py-4">infinite</td></tr>
+                                    <tr><td class="px-6 py-4 whitespace-nowrap font-medium text-teal-600">animation-timing-function</td><td class="px-6 py-4">Define la curva de velocidad (aceleración/desaceleración).</td><td class="px-6 py-4">ease-in-out</td></tr>
+                                    <tr><td class="px-6 py-4 whitespace-nowrap font-medium text-teal-600">animation-direction</td><td class="px-6 py-4">Si se reproduce hacia adelante, atrás o alternado.</td><td class="px-6 py-4">alternate</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const demoBox = document.getElementById('demo-box');
+        const shorthandCode = document.getElementById('shorthand-code');
+        const durationInput = document.getElementById('duration');
+        const durationValueSpan = document.getElementById('duration-value');
+        const iterationSelect = document.getElementById('iteration');
+        const timingSelect = document.getElementById('timing');
+        const directionSelect = document.getElementById('direction');
+
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const toggleButton = document.getElementById('toggle-table');
+        const propertiesTable = document.getElementById('properties-table');
+        const toggleIcon = document.getElementById('toggle-icon');
+
+        function updateAnimation() {
+            const duration = durationInput.value;
+            const iteration = iterationSelect.value;
+            const timing = timingSelect.value;
+            const direction = directionSelect.value;
+            const name = 'custom-move';
+
+            const animationStyle = `${name} ${duration}s ${timing} ${iteration} ${direction}`;
+            
+            demoBox.style.animation = animationStyle;
+            shorthandCode.textContent = `${name} ${duration}s ${timing} ${iteration} ${direction};`;
+
+            // Reinicia la animación para aplicar los cambios de inmediato
+            demoBox.style.animation = 'none';
+            setTimeout(() => {
+                demoBox.style.animation = animationStyle;
+            }, 10);
+        }
+
+        function handleDurationChange() {
+            durationValueSpan.textContent = `${durationInput.value}s`;
+            updateAnimation();
+        }
+
+        durationInput.addEventListener('input', handleDurationChange);
+        iterationSelect.addEventListener('change', updateAnimation);
+        timingSelect.addEventListener('change', updateAnimation);
+        directionSelect.addEventListener('change', updateAnimation);
+
+        updateAnimation();
+
+        // Lógica de Tabs
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                tabButtons.forEach(btn => {
+                    btn.classList.remove('border-teal-600', 'text-teal-600');
+                    btn.classList.add('border-transparent', 'text-slate-600');
+                });
+
+                button.classList.add('border-teal-600', 'text-teal-600');
+                button.classList.remove('border-transparent', 'text-slate-600');
+
+                tabContents.forEach(content => {
+                    content.classList.add('hidden');
+                });
+
+                document.getElementById(button.dataset.target).classList.remove('hidden');
+            });
+        });
+
+        // Inicializar tabs (seleccionar la básica por defecto)
+        document.getElementById('tab-basic').click();
+
+        // Lógica de Collapsible (Tabla de Propiedades)
+        toggleButton.addEventListener('click', () => {
+            const isHidden = propertiesTable.classList.contains('hidden');
+            if (isHidden) {
+                propertiesTable.classList.remove('hidden');
+                toggleIcon.textContent = '▲';
+            } else {
+                propertiesTable.classList.add('hidden');
+                toggleIcon.textContent = '▼';
+            }
+        });
+
+    </script>
+</body>
+</html>
